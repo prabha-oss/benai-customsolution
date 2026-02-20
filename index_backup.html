@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Consulting &amp; Implementation | BenAI</title>
+    <meta name="description"
+        content="BenAI's 8-phase AI audit and implementation methodology helps B2B companies deploy production-ready AI systems. Consulting, implementation, and training — one team.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ========== CSS RESET & CUSTOM PROPERTIES ========== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --dark: #020309;
+            --cream: #FAF3E3;
+            --ice: #E5F5F9;
+            --green: #D2ECD0;
+            --red: #F3C1C0;
+            --gold: #FDEEC4;
+            --shadow: 8px 8px 0px #020309;
+            --shadow-hover: 10px 10px 0px #020309;
+            --shadow-press: 4px 4px 0px #020309;
+            --radius: 6px;
+            --border: 2px solid #020309;
+            --font-heading: 'Space Grotesk', 'Montserrat', sans-serif;
+            --font-body: 'Montserrat', Georgia, serif;
+            --container-lg: 1200px;
+            --container-md: 800px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container-lg {
+            max-width: var(--container-lg);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .container-md {
+            max-width: var(--container-md);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== SECTION SPACING ========== */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-tag {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-header {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            font-size: 18px;
+            color: #444;
+            max-width: 650px;
+            margin-bottom: 48px;
+        }
+
+        .section-sub.center {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header.center {
+            text-align: center;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 16px;
+            border: var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            box-shadow: var(--shadow-press);
+            transform: translate(4px, 4px);
+        }
+
+        .btn-dark {
+            background: var(--dark);
+            color: var(--cream);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: var(--dark);
+        }
+
+        /* ========== SCROLL REVEAL ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== 1. NAV ========== */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--cream);
+            border-bottom: var(--border);
+            padding: 0 24px;
+        }
+
+        .nav-inner {
+            max-width: var(--container-lg);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .nav-logo {
+            /* font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 24px; */
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 32px;
+            width: auto;
+            display: block;
+        }
+
+        .footer .logo-img {
+            height: 48px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #555;
+        }
+
+        .nav-cta {
+            padding: 10px 24px;
+            background: var(--green);
+            border: var(--border);
+            border-radius: var(--radius);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-cta:hover {
+            box-shadow: var(--shadow-press);
+            transform: translate(4px, 4px);
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .nav-hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--dark);
+            transition: all 0.3s;
+        }
+
+        /* ========== 2. HERO ========== */
+        .section-hero {
+            padding: 80px 0 60px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .hero-headline {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 40px;
+            max-width: 540px;
+            line-height: 1.7;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-graphic {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--ice);
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-graphic-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .hero-shape {
+            width: 80px;
+            height: 80px;
+            border: var(--border);
+            border-radius: var(--radius);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-shape:nth-child(1) {
+            background: var(--green);
+            animation-delay: 0s;
+        }
+
+        .hero-shape:nth-child(2) {
+            background: var(--gold);
+            width: 100px;
+            height: 60px;
+            animation-delay: 0.5s;
+        }
+
+        .hero-shape:nth-child(3) {
+            background: var(--red);
+            width: 60px;
+            height: 90px;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(3deg);
+            }
+        }
+
+        .proof-strip {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(2, 3, 9, 0.1);
+        }
+
+        .proof-strip p {
+            font-size: 14px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        /* ========== 3. LOGO BAR ========== */
+        .section-logos {
+            padding: 40px 0;
+            overflow: hidden;
+            border-bottom: var(--border);
+            border-top: var(--border);
+            background: var(--cream);
+        }
+
+        .logo-track-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .logo-track {
+            display: flex;
+            gap: 60px;
+            animation: scrollLogos 30s linear infinite;
+            width: max-content;
+        }
+
+        .logo-track:hover {
+            animation-play-state: paused;
+        }
+
+        .logo-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 16px;
+            color: #999;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background: #ccc;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        @keyframes scrollLogos {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ========== 4. PROBLEM → SOLUTION ========== */
+        .section-problem {
+            padding: 100px 0;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .problem-card {
+            padding: 40px;
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .problem-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translate(-2px, -2px);
+        }
+
+        .problem-card.red {
+            background: var(--red);
+        }
+
+        .problem-card.green {
+            background: var(--green);
+        }
+
+        .problem-card h3 {
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .problem-card ul {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .problem-card li {
+            font-size: 15px;
+            line-height: 1.6;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .problem-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--dark);
+            border-radius: 2px;
+        }
+
+        /* ========== 5. SERVICES ========== */
+        .section-services {
+            background: var(--dark);
+            color: var(--cream);
+            padding: 100px 0;
+        }
+
+        .section-services .section-sub {
+            color: rgba(250, 243, 227, 0.7);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .service-card {
+            padding: 40px;
+            border: 2px solid rgba(250, 243, 227, 0.2);
+            border-radius: var(--radius);
+            background: rgba(250, 243, 227, 0.05);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            background: rgba(250, 243, 227, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 15px;
+            color: rgba(250, 243, 227, 0.7);
+            line-height: 1.7;
+        }
+
+        /* ========== 6. METHODOLOGY (TIMELINE) ========== */
+        .section-methodology {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        .methodology-intro {
+            font-size: 17px;
+            color: #444;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        /* Timeline Container */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background-image: linear-gradient(to bottom, #ccc 50%, transparent 50%);
+            background-size: 2px 20px;
+            /* Dashed line */
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        /* Timeline Items */
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-bottom: 60px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            justify-content: flex-start;
+            margin-left: auto;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            text-align: right;
+        }
+
+
+        .timeline-content {
+            background: #fff;
+            padding: 32px;
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            width: 90%;
+            max-width: 440px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 40px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 40px;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Timeline Marker (Dot) */
+        .timeline-marker {
+            position: absolute;
+            top: 32px;
+            right: -10px;
+            width: 20px;
+            height: 20px;
+            background: var(--dark);
+            border: 2px solid var(--cream);
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 0 4px #fff;
+        }
+
+        .timeline-item:nth-child(even) .timeline-marker {
+            right: auto;
+            left: -10px;
+        }
+
+        /* Content Styling */
+        .timeline-phase {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+            color: #666;
+        }
+
+        .timeline-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .timeline-desc {
+            font-size: 15px;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        /* Accent Colors - Top Borders */
+        .timeline-item:nth-child(1) .timeline-content {
+            border-top: 6px solid var(--green);
+        }
+
+        .timeline-item:nth-child(2) .timeline-content {
+            border-top: 6px solid var(--gold);
+        }
+
+        .timeline-item:nth-child(3) .timeline-content {
+            border-top: 6px solid var(--ice);
+        }
+
+        .timeline-item:nth-child(4) .timeline-content {
+            border-top: 6px solid var(--red);
+        }
+
+        .timeline-item:nth-child(5) .timeline-content {
+            border-top: 6px solid var(--green);
+        }
+
+        .timeline-item:nth-child(6) .timeline-content {
+            border-top: 6px solid var(--gold);
+        }
+
+        .timeline-item:nth-child(7) .timeline-content {
+            border-top: 6px solid var(--ice);
+        }
+
+        .timeline-item:nth-child(8) .timeline-content {
+            border-top: 6px solid var(--red);
+        }
+
+        .deliverables-strip {
+            max-width: 800px;
+            margin: 48px auto 0;
+            background: var(--dark);
+            color: var(--cream);
+            border: var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 2;
+        }
+
+        .deliverables-strip h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            background: rgba(250, 243, 227, 0.1);
+            border: 1px solid rgba(250, 243, 227, 0.2);
+            border-radius: var(--radius);
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Responsive Timeline */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                justify-content: flex-start;
+                padding-left: 0;
+                /* Reset standard padding */
+                margin-left: 0;
+            }
+
+            .timeline-item:nth-child(even) {
+                margin-left: 0;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content {
+                text-align: left;
+                margin-right: 0;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content {
+                text-align: left;
+                margin-left: 0;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                /* Full width minus left margin for line */
+                max-width: 100%;
+                margin-left: 80px !important;
+                /* Force left margin to clear line */
+            }
+
+            .timeline-marker {
+                left: 20px !important;
+                /* Position on the line at 30px */
+                right: auto !important;
+            }
+
+            .timeline-item:nth-child(even) .timeline-marker {
+                left: 20px !important;
+            }
+        }
+
+        /* ========== 7. CASE STUDIES ========== */
+        .section-cases {
+            background: var(--dark);
+            color: var(--cream);
+            padding: 100px 0;
+            overflow: hidden;
+            /* For carousel overflow */
+        }
+
+        .cases-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+        }
+
+        .cases-bottom-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .case-nav-btn {
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(250, 243, 227, 0.3);
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--cream);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .case-nav-btn:hover {
+            background: var(--cream);
+            color: var(--dark);
+            border-color: var(--cream);
+        }
+
+        .cases-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .case-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(250, 243, 227, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .case-dot.active {
+            background: var(--cream);
+            transform: scale(1.2);
+        }
+
+        .cases-carousel {
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .cases-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .case-card {
+            flex: 0 0 100%;
+            display: flex;
+            background: var(--cream);
+            color: var(--dark);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .case-left {
+            flex: 1;
+            padding: 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid rgba(2, 3, 9, 0.1);
+        }
+
+        .case-right {
+            flex: 1;
+            padding: 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #F2EBD9;
+            /* Slightly darker cream for contrast */
+            align-items: flex-start;
+            /* Align content to left */
+        }
+
+        .case-quote {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            line-height: 1.4;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .case-quote-mark {
+            font-size: 64px;
+            color: var(--green);
+            line-height: 0;
+            margin-bottom: 32px;
+            font-family: serif;
+        }
+
+        .case-highlight {
+            background: var(--green);
+            padding: 0 4px;
+        }
+
+        .case-client {
+            margin-top: auto;
+        }
+
+        .case-client-logo {
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .case-client-role {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .case-detail-block {
+            margin-bottom: 32px;
+        }
+
+        .case-detail-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .case-detail-icon {
+            color: #666;
+            font-weight: 300;
+        }
+
+        .case-detail-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .case-stat-big {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            font-weight: 700;
+            margin-top: 16px;
+            margin-bottom: 24px;
+        }
+
+        /* New button style */
+        .btn-case-study {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: transparent;
+            border: 2px solid var(--dark);
+            border-radius: var(--radius);
+            color: var(--dark);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 15px;
+        }
+
+        .btn-case-study:hover {
+            background: var(--dark);
+            color: var(--cream);
+        }
+
+        @media (max-width: 900px) {
+            .case-card {
+                flex-direction: column;
+            }
+
+            .case-left,
+            .case-right {
+                padding: 32px;
+                border-right: none;
+                border-bottom: 1px solid rgba(2, 3, 9, 0.1);
+            }
+
+            .case-quote {
+                font-size: 20px;
+            }
+
+            .cases-header-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 24px;
+                text-align: center;
+            }
+        }
+
+        /* ========== 8. TESTIMONIALS ========== */
+        .section-testimonials {
+            padding: 100px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            padding: 32px;
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-left-width: 6px;
+            transition: all 0.2s;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translate(-2px, -2px);
+        }
+
+        .testimonial-card:nth-child(1) {
+            background: var(--ice);
+        }
+
+        .testimonial-card:nth-child(2) {
+            background: var(--green);
+        }
+
+        .testimonial-card:nth-child(3) {
+            background: var(--gold);
+        }
+
+        .testimonial-card:nth-child(4) {
+            background: var(--red);
+        }
+
+        .testimonial-quote {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius);
+            border: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .testimonial-card:nth-child(1) .testimonial-avatar {
+            background: var(--green);
+        }
+
+        .testimonial-card:nth-child(2) .testimonial-avatar {
+            background: var(--gold);
+        }
+
+        .testimonial-card:nth-child(3) .testimonial-avatar {
+            background: var(--ice);
+        }
+
+        .testimonial-card:nth-child(4) .testimonial-avatar {
+            background: var(--green);
+        }
+
+        .testimonial-name {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .testimonial-role {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* ========== 9. TEAM ========== */
+        .section-team {
+            background: var(--dark);
+            color: var(--cream);
+            padding: 100px 0;
+        }
+
+        .section-team .section-sub {
+            color: rgba(250, 243, 227, 0.7);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 100%;
+            aspect-ratio: 1;
+            border: var(--border);
+            border-color: rgba(250, 243, 227, 0.3);
+            border-radius: var(--radius);
+            box-shadow: 8px 8px 0px rgba(250, 243, 227, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 48px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .team-card:hover .team-photo {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0px rgba(250, 243, 227, 0.15);
+        }
+
+        .team-name {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .team-role {
+            font-size: 14px;
+            color: rgba(250, 243, 227, 0.6);
+        }
+
+        /* ========== 10. STATS BAR ========== */
+        .section-stats {
+            padding: 60px 0;
+            border-top: var(--border);
+            border-bottom: var(--border);
+            background: var(--cream);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 15px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* ========== 11. CTA SECTION ========== */
+        .section-cta {
+            background: var(--gold);
+            padding: 100px 0;
+            text-align: center;
+            border-top: var(--border);
+            border-bottom: var(--border);
+        }
+
+        .cta-headline {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-body {
+            font-size: 18px;
+            max-width: 550px;
+            margin: 0 auto 40px;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        /* ========== 12. FOOTER ========== */
+        .footer {
+            background: var(--dark);
+            color: var(--cream);
+            padding: 80px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            color: rgba(250, 243, 227, 0.6);
+            margin-top: 12px;
+            line-height: 1.6;
+            max-width: 280px;
+        }
+
+        .footer h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            color: rgba(250, 243, 227, 0.4);
+        }
+
+        .footer ul {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer a {
+            font-size: 14px;
+            color: rgba(250, 243, 227, 0.7);
+            transition: color 0.2s;
+        }
+
+        .footer a:hover {
+            color: var(--cream);
+        }
+
+        .footer-bottom {
+            margin-top: 60px;
+            padding: 24px 0;
+            border-top: 1px solid rgba(250, 243, 227, 0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: rgba(250, 243, 227, 0.4);
+        }
+
+        .footer-bottom a {
+            color: rgba(250, 243, 227, 0.4);
+        }
+
+        .footer-bottom a:hover {
+            color: var(--cream);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-graphic {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--cream);
+                flex-direction: column;
+                padding: 24px;
+                border-bottom: var(--border);
+                gap: 16px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-graphic {
+                display: none;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== 1. NAV ===== -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <img src="assets/logo.png" alt="BenAI Logo" class="logo-img">
+            </a>
+            <button class="nav-hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#methodology">Methodology</a>
+                <a href="#cases">Case Studies</a>
+                <a href="#team">Team</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#" class="nav-cta">Book a Discovery Call</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== 2. HERO ===== -->
+    <section class="section-hero">
+        <div class="container-lg">
+            <div class="hero-grid">
+                <div class="reveal">
+                    <p class="section-tag hero-tag">Enterprise AI Consulting</p>
+                    <h1 class="hero-headline">Your competitors are experimenting with AI. You should be deploying it.
+                    </h1>
+                    <p class="hero-sub">BenAI gives B2B companies a strategic AI audit, implementation plan, and the
+                        team to execute — so you skip the pilot graveyard and ship systems that actually move the
+                        needle.</p>
+                    <div class="hero-ctas">
+                        <a href="#" class="btn btn-dark">Book Your AI Strategy Call →</a>
+                        <a href="#methodology" class="btn btn-green">See Our Methodology</a>
+                    </div>
+                </div>
+                <div class="hero-graphic reveal">
+                    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+                        <defs>
+                            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#e8f4fd;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#dceef8;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="softShadow" x="-10%" y="-10%" width="130%" height="130%">
+                                <feDropShadow dx="2" dy="3" stdDeviation="4" flood-opacity="0.1" />
+                            </filter>
+                        </defs>
+
+                        <!-- Background -->
+                        <rect width="500" height="500" rx="12" fill="url(#bgGrad)" />
+
+                        <!-- Grid dots pattern -->
+                        <g opacity="0.15">
+                            <circle cx="40" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="80" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="120" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="160" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="200" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="240" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="280" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="320" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="360" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="400" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="440" cy="40" r="2" fill="#1a1a1a" />
+                            <circle cx="40" cy="80" r="2" fill="#1a1a1a" />
+                            <circle cx="440" cy="80" r="2" fill="#1a1a1a" />
+                            <circle cx="40" cy="460" r="2" fill="#1a1a1a" />
+                            <circle cx="80" cy="460" r="2" fill="#1a1a1a" />
+                            <circle cx="120" cy="460" r="2" fill="#1a1a1a" />
+                            <circle cx="360" cy="460" r="2" fill="#1a1a1a" />
+                            <circle cx="400" cy="460" r="2" fill="#1a1a1a" />
+                            <circle cx="440" cy="460" r="2" fill="#1a1a1a" />
+                        </g>
+
+                        <!-- Connection lines (neural network style) -->
+                        <g stroke="#1a1a1a" stroke-width="1.5" stroke-opacity="0.12" fill="none">
+                            <line x1="130" y1="170" x2="250" y2="130" />
+                            <line x1="130" y1="170" x2="250" y2="250" />
+                            <line x1="130" y1="310" x2="250" y2="250" />
+                            <line x1="130" y1="310" x2="250" y2="370" />
+                            <line x1="250" y1="130" x2="370" y2="200" />
+                            <line x1="250" y1="250" x2="370" y2="200" />
+                            <line x1="250" y1="250" x2="370" y2="320" />
+                            <line x1="250" y1="370" x2="370" y2="320" />
+                        </g>
+
+                        <!-- Animated dashed flow lines -->
+                        <g stroke="#4a9e6f" stroke-width="2" stroke-dasharray="6 4" fill="none" opacity="0.4">
+                            <line x1="130" y1="170" x2="250" y2="130">
+                                <animate attributeName="stroke-dashoffset" from="20" to="0" dur="2s"
+                                    repeatCount="indefinite" />
+                            </line>
+                            <line x1="250" y1="250" x2="370" y2="200">
+                                <animate attributeName="stroke-dashoffset" from="20" to="0" dur="2.5s"
+                                    repeatCount="indefinite" />
+                            </line>
+                            <line x1="250" y1="370" x2="370" y2="320">
+                                <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.8s"
+                                    repeatCount="indefinite" />
+                            </line>
+                        </g>
+
+                        <!-- Input Layer Nodes -->
+                        <!-- Node 1: Data Input -->
+                        <g filter="url(#softShadow)">
+                            <rect x="90" y="130" width="80" height="80" rx="12" fill="#C8E6C0" stroke="#1a1a1a"
+                                stroke-width="2" />
+                            <!-- Database icon -->
+                            <ellipse cx="130" cy="157" rx="18" ry="7" fill="none" stroke="#1a1a1a" stroke-width="1.5" />
+                            <path d="M112 157 L112 183 Q112 190 130 190 Q148 190 148 183 L148 157" fill="none"
+                                stroke="#1a1a1a" stroke-width="1.5" />
+                            <path d="M112 170 Q112 177 130 177 Q148 177 148 170" fill="none" stroke="#1a1a1a"
+                                stroke-width="1.5" />
+                        </g>
+
+                        <!-- Node 2: Process Input -->
+                        <g filter="url(#softShadow)">
+                            <rect x="90" y="270" width="80" height="80" rx="12" fill="#F5DFA7" stroke="#1a1a1a"
+                                stroke-width="2" />
+                            <!-- Workflow/cog icon -->
+                            <circle cx="130" cy="310" r="14" fill="none" stroke="#1a1a1a" stroke-width="1.5" />
+                            <circle cx="130" cy="310" r="5" fill="#1a1a1a" opacity="0.3" />
+                            <line x1="130" y1="293" x2="130" y2="299" stroke="#1a1a1a" stroke-width="2" />
+                            <line x1="130" y1="321" x2="130" y2="327" stroke="#1a1a1a" stroke-width="2" />
+                            <line x1="113" y1="310" x2="119" y2="310" stroke="#1a1a1a" stroke-width="2" />
+                            <line x1="141" y1="310" x2="147" y2="310" stroke="#1a1a1a" stroke-width="2" />
+                            <line x1="118" y1="298" x2="122" y2="302" stroke="#1a1a1a" stroke-width="2" />
+                            <line x1="138" y1="318" x2="142" y2="322" stroke="#1a1a1a" stroke-width="2" />
+                            <line x1="118" y1="322" x2="122" y2="318" stroke="#1a1a1a" stroke-width="2" />
+                            <line x1="138" y1="302" x2="142" y2="298" stroke="#1a1a1a" stroke-width="2" />
+                        </g>
+
+                        <!-- Hidden Layer — AI Brain -->
+                        <!-- Central AI node -->
+                        <g filter="url(#softShadow)">
+                            <rect x="210" y="90" width="80" height="80" rx="12" fill="#ffffff" stroke="#1a1a1a"
+                                stroke-width="2" />
+                            <!-- Brain/AI chip icon -->
+                            <rect x="225" y="110" width="30" height="30" rx="4" fill="none" stroke="#1a1a1a"
+                                stroke-width="1.5" />
+                            <circle cx="240" cy="125" r="6" fill="#4a9e6f" opacity="0.6" />
+                            <line x1="225" y1="118" x2="218" y2="118" stroke="#1a1a1a" stroke-width="1.5" />
+                            <line x1="225" y1="132" x2="218" y2="132" stroke="#1a1a1a" stroke-width="1.5" />
+                            <line x1="255" y1="118" x2="262" y2="118" stroke="#1a1a1a" stroke-width="1.5" />
+                            <line x1="255" y1="132" x2="262" y2="132" stroke="#1a1a1a" stroke-width="1.5" />
+                            <line x1="233" y1="110" x2="233" y2="103" stroke="#1a1a1a" stroke-width="1.5" />
+                            <line x1="247" y1="110" x2="247" y2="103" stroke="#1a1a1a" stroke-width="1.5" />
+                            <line x1="233" y1="140" x2="233" y2="147" stroke="#1a1a1a" stroke-width="1.5" />
+                            <line x1="247" y1="140" x2="247" y2="147" stroke="#1a1a1a" stroke-width="1.5" />
+                            <text x="240" y="162" text-anchor="middle" font-size="9" font-family="Inter, sans-serif"
+                                fill="#1a1a1a" opacity="0.6">AI ENGINE</text>
+                        </g>
+
+                        <!-- Middle processing node -->
+                        <g filter="url(#softShadow)">
+                            <rect x="210" y="210" width="80" height="80" rx="12" fill="#ffffff" stroke="#1a1a1a"
+                                stroke-width="2" />
+                            <!-- Network/nodes icon -->
+                            <circle cx="235" cy="237" r="5" fill="#4a9e6f" opacity="0.5" />
+                            <circle cx="255" cy="237" r="5" fill="#d4a843" opacity="0.5" />
+                            <circle cx="245" cy="257" r="5" fill="#c67070" opacity="0.5" />
+                            <line x1="235" y1="237" x2="255" y2="237" stroke="#1a1a1a" stroke-width="1" opacity="0.3" />
+                            <line x1="235" y1="237" x2="245" y2="257" stroke="#1a1a1a" stroke-width="1" opacity="0.3" />
+                            <line x1="255" y1="237" x2="245" y2="257" stroke="#1a1a1a" stroke-width="1" opacity="0.3" />
+                            <text x="250" y="280" text-anchor="middle" font-size="9" font-family="Inter, sans-serif"
+                                fill="#1a1a1a" opacity="0.6">ANALYZE</text>
+                        </g>
+
+                        <!-- Lower processing node -->
+                        <g filter="url(#softShadow)">
+                            <rect x="210" y="330" width="80" height="80" rx="12" fill="#ffffff" stroke="#1a1a1a"
+                                stroke-width="2" />
+                            <!-- Automation/lightning icon -->
+                            <polygon points="245,348 235,365 243,365 237,382 253,360 245,360 250,348" fill="#d4a843"
+                                stroke="#1a1a1a" stroke-width="1" opacity="0.7" />
+                            <text x="250" y="400" text-anchor="middle" font-size="9" font-family="Inter, sans-serif"
+                                fill="#1a1a1a" opacity="0.6">AUTOMATE</text>
+                        </g>
+
+                        <!-- Output Layer — Results -->
+                        <!-- Analytics output -->
+                        <g filter="url(#softShadow)">
+                            <rect x="330" y="160" width="80" height="80" rx="12" fill="#C8E6C0" stroke="#1a1a1a"
+                                stroke-width="2" />
+                            <!-- Bar chart icon -->
+                            <rect x="348" y="210" width="10" height="20" rx="2" fill="#1a1a1a" opacity="0.25"
+                                transform="rotate(180 353 210)" />
+                            <rect x="361" y="200" width="10" height="30" rx="2" fill="#1a1a1a" opacity="0.35"
+                                transform="rotate(180 366 210)" />
+                            <rect x="374" y="190" width="10" height="40" rx="2" fill="#4a9e6f" opacity="0.6"
+                                transform="rotate(180 379 210)" />
+                            <!-- Trend arrow -->
+                            <polyline points="348,205 360,195 374,180" fill="none" stroke="#1a1a1a" stroke-width="1.5"
+                                opacity="0.5" />
+                            <polygon points="374,180 370,186 378,184" fill="#1a1a1a" opacity="0.5" />
+                        </g>
+
+                        <!-- ROI output -->
+                        <g filter="url(#softShadow)">
+                            <rect x="330" y="280" width="80" height="80" rx="12" fill="#F0B8B8" stroke="#1a1a1a"
+                                stroke-width="2" />
+                            <!-- Target/bullseye icon -->
+                            <circle cx="370" cy="315" r="18" fill="none" stroke="#1a1a1a" stroke-width="1.5"
+                                opacity="0.25" />
+                            <circle cx="370" cy="315" r="12" fill="none" stroke="#1a1a1a" stroke-width="1.5"
+                                opacity="0.35" />
+                            <circle cx="370" cy="315" r="6" fill="#c67070" opacity="0.5" stroke="#1a1a1a"
+                                stroke-width="1" />
+                            <text x="370" y="348" text-anchor="middle" font-size="9" font-family="Inter, sans-serif"
+                                fill="#1a1a1a" opacity="0.6">ROI</text>
+                        </g>
+
+                        <!-- Floating label badges -->
+                        <g>
+                            <rect x="55" y="100" width="50" height="20" rx="10" fill="#1a1a1a" opacity="0.07" />
+                            <text x="80" y="114" text-anchor="middle" font-size="8" font-family="Inter, sans-serif"
+                                fill="#1a1a1a" opacity="0.45">DATA</text>
+                        </g>
+                        <g>
+                            <rect x="55" y="240" width="55" height="20" rx="10" fill="#1a1a1a" opacity="0.07" />
+                            <text x="82" y="254" text-anchor="middle" font-size="8" font-family="Inter, sans-serif"
+                                fill="#1a1a1a" opacity="0.45">PROCESS</text>
+                        </g>
+                        <g>
+                            <rect x="390" y="140" width="65" height="20" rx="10" fill="#1a1a1a" opacity="0.07" />
+                            <text x="422" y="154" text-anchor="middle" font-size="8" font-family="Inter, sans-serif"
+                                fill="#1a1a1a" opacity="0.45">INSIGHTS</text>
+                        </g>
+                        <g>
+                            <rect x="395" y="260" width="55" height="20" rx="10" fill="#1a1a1a" opacity="0.07" />
+                            <text x="422" y="274" text-anchor="middle" font-size="8" font-family="Inter, sans-serif"
+                                fill="#1a1a1a" opacity="0.45">RESULTS</text>
+                        </g>
+
+                        <!-- Subtle pulse animation on central node -->
+                        <circle cx="240" cy="125" r="8" fill="none" stroke="#4a9e6f" stroke-width="1" opacity="0.3">
+                            <animate attributeName="r" values="8;14;8" dur="3s" repeatCount="indefinite" />
+                            <animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite" />
+                        </circle>
+
+                        <!-- Decorative corner accents -->
+                        <path d="M20 30 L20 20 L30 20" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.15" />
+                        <path d="M470 30 L480 20 L480 30" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.15"
+                            transform="rotate(90 475 25)" />
+                        <path d="M20 470 L20 480 L30 480" fill="none" stroke="#1a1a1a" stroke-width="1.5"
+                            opacity="0.15" />
+                        <path d="M470 480 L480 480 L480 470" fill="none" stroke="#1a1a1a" stroke-width="1.5"
+                            opacity="0.15" />
+                    </svg>
+                </div>
+            </div>
+            <div class="proof-strip reveal">
+                <p>Trusted by 50+ innovative &amp; enterprise brands</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3. LOGO BAR ===== -->
+    <div class="section-logos">
+        <div class="logo-track-wrapper">
+            <div class="logo-track" id="logoTrack">
+                <span class="logo-item"><span class="logo-dot"></span>Wise</span>
+                <span class="logo-item"><span class="logo-dot"></span>Glovo</span>
+                <span class="logo-item"><span class="logo-dot"></span>Monta</span>
+                <span class="logo-item"><span class="logo-dot"></span>Zonneplan</span>
+                <span class="logo-item"><span class="logo-dot"></span>GoKickflip</span>
+                <span class="logo-item"><span class="logo-dot"></span>AllClear Insurance</span>
+                <span class="logo-item"><span class="logo-dot"></span>InsureandGo</span>
+                <span class="logo-item"><span class="logo-dot"></span>Relevance AI</span>
+                <span class="logo-item"><span class="logo-dot"></span>CTOX</span>
+                <span class="logo-item"><span class="logo-dot"></span>Gasbot</span>
+                <span class="logo-item"><span class="logo-dot"></span>Mediya</span>
+                <span class="logo-item"><span class="logo-dot"></span>RevGen AI</span>
+                <!-- Duplicated for seamless loop -->
+                <span class="logo-item"><span class="logo-dot"></span>Wise</span>
+                <span class="logo-item"><span class="logo-dot"></span>Glovo</span>
+                <span class="logo-item"><span class="logo-dot"></span>Monta</span>
+                <span class="logo-item"><span class="logo-dot"></span>Zonneplan</span>
+                <span class="logo-item"><span class="logo-dot"></span>GoKickflip</span>
+                <span class="logo-item"><span class="logo-dot"></span>AllClear Insurance</span>
+                <span class="logo-item"><span class="logo-dot"></span>InsureandGo</span>
+                <span class="logo-item"><span class="logo-dot"></span>Relevance AI</span>
+                <span class="logo-item"><span class="logo-dot"></span>CTOX</span>
+                <span class="logo-item"><span class="logo-dot"></span>Gasbot</span>
+                <span class="logo-item"><span class="logo-dot"></span>Mediya</span>
+                <span class="logo-item"><span class="logo-dot"></span>RevGen AI</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 4. PROBLEM → SOLUTION ===== -->
+    <section class="section-problem">
+        <div class="container-lg">
+            <h2 class="section-header center reveal">The gap between AI hype and AI results</h2>
+            <p class="section-sub center reveal">Most companies know they need AI. Few know how to make it work. Here's
+                the difference.</p>
+            <div class="problem-grid">
+                <div class="problem-card red reveal">
+                    <h3>The AI Gap</h3>
+                    <ul>
+                        <li>87% of AI projects never make it past pilot — yours might be one of them</li>
+                        <li>Your team is drowning in tool demos but shipping nothing to production</li>
+                        <li>Consultants hand you a strategy PDF and disappear before anything gets built</li>
+                        <li>No one has mapped AI to your actual P&amp;L, unit economics, or growth levers</li>
+                    </ul>
+                </div>
+                <div class="problem-card green reveal">
+                    <h3>The BenAI Way</h3>
+                    <ul>
+                        <li>Proprietary 8-phase audit starts with your business model, not the technology</li>
+                        <li>We don't just recommend — we build, deploy, train your team, and stay</li>
+                        <li>Every engagement is tied to ROI metrics you already track and care about</li>
+                        <li>From C-suite strategy to hands-on implementation, one team end to end</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 5. SERVICES ===== -->
+    <section class="section-services" id="services">
+        <div class="container-lg">
+            <h2 class="section-header center reveal" style="color:var(--cream)">Everything you need to become an
+                AI-first company</h2>
+            <p class="section-sub center reveal">Expert guidance, production-grade implementation, and hands-on training
+                — under one roof.</p>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">🧭</div>
+                    <h3>AI Consulting</h3>
+                    <p>We map your entire business to find where AI creates real leverage — not where it sounds
+                        impressive. Strategy at the C-suite level, grounded in unit economics and operational reality.
+                    </p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">⚙️</div>
+                    <h3>AI Implementation</h3>
+                    <p>Custom-built automation, agentic AI workflows, and intelligent systems that integrate with your
+                        existing stack. Production-ready from day one — not prototype-grade demos.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🎓</div>
+                    <h3>AI Training</h3>
+                    <p>Your team learns to own the systems we build. Hands-on workshops and ongoing enablement that
+                        stick — so you build capability, not dependency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 6. METHODOLOGY ===== -->
+    <section class="section-methodology" id="methodology">
+        <div class="container">
+            <h2 class="section-header center reveal">The 8-Phase AI Audit</h2>
+            <p class="methodology-intro reveal">Most AI consultants skip the homework. We don't. Our methodology
+                dissects your business before we write a single line of code — so every system we build is engineered
+                for your specific revenue model, team structure, and growth trajectory.</p>
+
+            <div class="timeline">
+                <!-- Phase 01: Left -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 01</span>
+                        <h3 class="timeline-title">Strategic Context & Leadership Alignment</h3>
+                        <p class="timeline-desc">We learn your business the way your CFO knows it — revenue drivers,
+                            cost structures, unit economics, and where the real bottlenecks hide. We map strategic
+                            objectives for the next 12–24 months and align leadership on what AI transformation actually
+                            means for your P&L.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 02: Right -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 02</span>
+                        <h3 class="timeline-title">Business Model & Operating Framework</h3>
+                        <p class="timeline-desc">Deep dive into how you create and deliver value. Organizational
+                            structure, core processes, value chains, current technology stack, and the people who
+                            actually run the company. We find the inefficiencies nobody's named yet.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 03: Left -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 03</span>
+                        <h3 class="timeline-title">Market Position & Growth Initiatives</h3>
+                        <p class="timeline-desc">Analysis of your competitive landscape and growth levers. Where can AI
+                            create a defensible moat? We look at customer acquisition costs, lifetime value, and churn
+                            to identify high-leverage opportunities for automation and personalization.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 04: Right -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 04</span>
+                        <h3 class="timeline-title">Opportunity Matrix Development</h3>
+                        <p class="timeline-desc">We generate a comprehensive list of potential AI use cases, then score
+                            them against impact (revenue/savings) and feasibility (data availability/technical
+                            complexity). This creates a prioritized roadmap that separates "cool to have" from "must
+                            have."</p>
+                    </div>
+                </div>
+
+                <!-- Phase 05: Left -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 05</span>
+                        <h3 class="timeline-title">AI Readiness Assessment</h3>
+                        <p class="timeline-desc">Brutal honesty about your data and infrastructure. Is your data clean
+                            enough? Are your APIs robust? Do you have the right talent? We identify the gaps that could
+                            derail implementation and plan the necessary remediation.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 06: Right -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 06</span>
+                        <h3 class="timeline-title">AI Solution Discovery & Prioritization</h3>
+                        <p class="timeline-desc">Matching problems to specific AI architectures (LLMs, Agents, RAG,
+                            Computer Vision). We select the right tools for the job, avoiding vendor lock-in and
+                            ensuring scalability. We define exactly what we're building and why.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 07: Left -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 07</span>
+                        <h3 class="timeline-title">Implementation Feasibility & ROI Analysis</h3>
+                        <p class="timeline-desc">Detailed cost-benefit analysis for the top prioritized solutions. We
+                            project development costs, running costs (tokens/compute), and expected financial returns.
+                            If the math doesn't work, we don't build it.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 08: Right -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 08</span>
+                        <h3 class="timeline-title">Risk, Compliance & Change Management</h3>
+                        <p class="timeline-desc">The often-ignored killer of AI projects. We address data privacy,
+                            security, regulatory compliance, and most importantly — how your team will actually adopt
+                            the new tools. We build a plan to manage the human side of the transformation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deliverables-strip reveal">
+                <h3>What You Walk Away With</h3>
+                <div class="chips">
+                    <span class="chip">Executive Briefing</span>
+                    <span class="chip">AI Readiness Scorecard</span>
+                    <span class="chip">Opportunity Matrix</span>
+                    <span class="chip">Use Case Portfolio</span>
+                    <span class="chip">ROI Models (Top 3–5)</span>
+                    <span class="chip">90-Day Roadmap</span>
+                    <span class="chip">Strategic Recommendations Deck</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 7. CASE STUDIES ===== -->
+    <section class="section-cases" id="cases">
+        <div class="container-lg">
+            <div class="cases-header-row reveal">
+                <div>
+                    <h2 class="section-header" style="color:var(--cream); margin-bottom: 8px;">Companies enhancing the
+                        buyer experience</h2>
+                    <p class="section-sub" style="margin-bottom: 0;">AI systems in production, driving measurable
+                        outcomes.</p>
+                </div>
+            </div>
+
+            <div class="cases-carousel reveal">
+                <div class="cases-track">
+                    <!-- Case 1 -->
+                    <article class="case-card">
+                        <div class="case-left">
+                            <div class="case-quote-mark">“</div>
+                            <p class="case-quote">From day one, the Ovidius team moved fast. Together, we built
+                                something <span class="case-highlight">truly cutting-edge</span> that will be a major
+                                unlock for our business.</p>
+                            <div class="case-client">
+                                <div class="case-client-logo">GOKICKFLIP</div>
+                                <div class="case-client-role">Renaud, Founder & CEO</div>
+                            </div>
+                        </div>
+                        <div class="case-right">
+                            <div class="case-detail-block">
+                                <div class="case-detail-title"><span class="case-detail-icon">⚲</span> Challenge</div>
+                                <p class="case-detail-text">GoKickflip needed to scale content production from 4
+                                    articles/month without adding headcount. Manual process was too slow and expensive
+                                    ($700/article).</p>
+                            </div>
+                            <div class="case-detail-block">
+                                <div class="case-detail-title"><span class="case-detail-icon">✓</span> Solution</div>
+                                <p class="case-detail-text">We built a fully automated, multi-agent content pipeline
+                                    running on n8n. The 3-stage system turns a keyword into a publish-ready article in
+                                    29 minutes.</p>
+                            </div>
+                            <div class="case-stat-big">Cost down 98%</div>
+                            <a href="#" class="btn-case-study">View Case Study <span
+                                    style="font-size: 1.2em; line-height: 1;">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- Case 2 -->
+                    <article class="case-card">
+                        <div class="case-left">
+                            <div class="case-quote-mark">“</div>
+                            <p class="case-quote">The accuracy of the multi-brand content engine is <span
+                                    class="case-highlight" style="background:var(--gold);">beyond expectation</span>. It
+                                handles regulatory compliance better than our manual reviews.</p>
+                            <div class="case-client">
+                                <div class="case-client-logo">IES LIMITED</div>
+                                <div class="case-client-role">Sarah J., VP of Marketing</div>
+                            </div>
+                        </div>
+                        <div class="case-right">
+                            <div class="case-detail-block">
+                                <div class="case-detail-title"><span class="case-detail-icon">⚲</span> Challenge</div>
+                                <p class="case-detail-text">Managing consistent brand voice and compliance across 4
+                                    sub-brands in 3 different regulatory regions was creating a massive bottleneck.</p>
+                            </div>
+                            <div class="case-detail-block">
+                                <div class="case-detail-title"><span class="case-detail-icon">✓</span> Solution</div>
+                                <p class="case-detail-text">Custom fine-tuned LLM router that detects brand context and
+                                    applies specific compliance guardrails before generating any output.</p>
+                            </div>
+                            <div class="case-stat-big">12x Output</div>
+                            <a href="#" class="btn-case-study">View Case Study <span
+                                    style="font-size: 1.2em; line-height: 1;">→</span></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="cases-bottom-controls">
+                    <button class="case-nav-btn prev" aria-label="Previous case">←</button>
+                    <div class="cases-dots">
+                        <!-- Dots injected by JS -->
+                    </div>
+                    <button class="case-nav-btn next" aria-label="Next case">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 8. TEAM ===== -->
+    <section class="section-team" id="team">
+        <div class="container-lg">
+            <h2 class="section-header center reveal" style="color:var(--cream)">The team behind your AI transformation
+            </h2>
+            <p class="section-sub center reveal">Operators, not just advisors. We've built and scaled AI systems across
+                industries.</p>
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <div class="team-photo" style="background: var(--green);">
+                        <img src="assets/team/owen.webp" alt="Owen">
+                    </div>
+                    <div class="team-name">Owen</div>
+                    <div class="team-role">CEO</div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo" style="background: var(--gold);">
+                        <img src="assets/team/Ben.webp" alt="Ben">
+                    </div>
+                    <div class="team-name">Ben</div>
+                    <div class="team-role">CMO</div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo" style="background: var(--ice);">
+                        <img src="assets/team/oskar.webp" alt="Oskar">
+                    </div>
+                    <div class="team-name">Oskar</div>
+                    <div class="team-role">CRO</div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo" style="background: var(--red);">J</div>
+                    <div class="team-name">Jason</div>
+                    <div class="team-role">COO</div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-photo" style="background: var(--green);">
+                        <img src="assets/team/macehi.webp" alt="Maciej">
+                    </div>
+                    <div class="team-name">Maciej</div>
+                    <div class="team-role">CTO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 9. STATS BAR ===== -->
+    <section class="section-stats">
+        <div class="container-lg">
+            <div class="stats-grid">
+                <div class="reveal">
+                    <div class="stat-number" data-target="50" data-suffix="+">0</div>
+                    <div class="stat-label">Clients Served</div>
+                </div>
+                <div class="reveal">
+                    <div class="stat-number" data-target="8" data-suffix="">0</div>
+                    <div class="stat-label">Phase Methodology</div>
+                </div>
+                <div class="reveal">
+                    <div class="stat-number" data-target="98" data-suffix="%">0</div>
+                    <div class="stat-label">Max Cost Reduction</div>
+                </div>
+                <div class="reveal">
+                    <div class="stat-number" data-target="3" data-suffix="">0</div>
+                    <div class="stat-label">Continents</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 10. CTA SECTION ===== -->
+    <section class="section-cta">
+        <div class="container-lg">
+            <h2 class="cta-headline reveal">Stop experimenting. Start deploying.</h2>
+            <p class="cta-body reveal">Book a 30-minute strategy call. We'll tell you exactly where AI fits in your
+                business — and where it doesn't.</p>
+            <a href="#" class="btn btn-dark reveal">Book Your Free Strategy Call →</a>
+        </div>
+    </section>
+
+    <!-- ===== 11. TESTIMONIALS ===== -->
+    <section class="section-testimonials" id="testimonials">
+        <div class="container-lg">
+            <h2 class="section-header center reveal">What our clients say</h2>
+            <p class="section-sub center reveal">Don't take our word for it — hear from the teams we've worked with.</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"Working with Owen and the Ovidius team has been a seamless experience;
+                        they are incredibly responsive and adapted quickly to our specific requirements. By leveraging
+                        their AI-driven content for our travel insurance sites, we've completely phased out our reliance
+                        on external agencies and freelancers in 2026 while significantly speeding up production."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">B</div>
+                        <div>
+                            <div class="testimonial-name">Bhavek Rughani</div>
+                            <div class="testimonial-role">Head of Marketing · AllClear Insurance / InsureandGo</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"From day one, the Ovidius team moved fast, thought big, and executed
+                        with precision. Together, we built something truly cutting-edge that will be a major unlock for
+                        our business and change how we operate and grow."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">R</div>
+                        <div>
+                            <div class="testimonial-name">Renaud</div>
+                            <div class="testimonial-role">Founder &amp; CEO · GoKickflip</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"Ben and the team have been outstanding at designing AI Agent Solutions
+                        to solve complex SEO problems of our team. The quality of their output is impressive."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">A</div>
+                        <div>
+                            <div class="testimonial-name">Aman Saxena</div>
+                            <div class="testimonial-role">SEO Content Manager · Wise</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"We've done 3 AI projects with Ben AI and honestly, we could've never
+                        imagined it would be that good. They all exceed what I thought they were going to be. Our team
+                        is happier, more efficient, and customers love it. The guardrails and robustness that the Ben AI
+                        team builds into their systems is impressive."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">R</div>
+                        <div>
+                            <div class="testimonial-name">Ross Sedawie</div>
+                            <div class="testimonial-role">COO</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 12. FOOTER ===== -->
+    <footer class="footer">
+        <div class="container-lg">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="nav-logo">
+                        <img src="assets/logo.png" alt="BenAI Logo" class="logo-img">
+                    </a>
+                    <p class="footer-tagline">Become an AI-first company with expert consulting, implementation, and
+                        training.</p>
+                </div>
+                <div>
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="#">AI Consulting</a></li>
+                        <li><a href="#">AI Implementation</a></li>
+                        <li><a href="#">AI Training</a></li>
+                        <li><a href="#">AI SEO System</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">X / Twitter</a></li>
+                        <li><a href="mailto:ben@benai.co">ben@benai.co</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 BenAI. All rights reserved.</span>
+                <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // === Scroll Reveal ===
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Accordion removed
+
+        // === Stat Counter ===
+        let statsCounted = false;
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !statsCounted) {
+                    statsCounted = true;
+                    document.querySelectorAll('.stat-number').forEach(el => {
+                        const target = parseInt(el.dataset.target);
+                        const suffix = el.dataset.suffix || '';
+                        const duration = 1500;
+                        const start = performance.now();
+                        function tick(now) {
+                            const elapsed = now - start;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            el.textContent = Math.round(target * eased) + suffix;
+                            if (progress < 1) requestAnimationFrame(tick);
+                        }
+                        requestAnimationFrame(tick);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        const statsSection = document.querySelector('.section-stats');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // === Mobile Nav Toggle ===
+        document.querySelector('.nav-hamburger')?.addEventListener('click', () => {
+            document.querySelector('.nav-links')?.classList.toggle('open');
+        });
+
+        // === Smooth scroll for nav links ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.querySelector('.nav-links')?.classList.remove('open');
+                }
+            });
+        });
+        // === Case Studies Carousel ===
+        function initCaseCarousel() {
+            const track = document.querySelector('.cases-track');
+            const prevBtn = document.querySelector('.case-nav-btn.prev');
+            const nextBtn = document.querySelector('.case-nav-btn.next');
+            const dotsContainer = document.querySelector('.cases-dots');
+            const cards = document.querySelectorAll('.case-card');
+            let currentIndex = 0;
+            const cardCount = cards.length;
+            let autoScrollTimer;
+
+            // Create dots
+            if (dotsContainer) {
+                cards.forEach((_, index) => {
+                    const dot = document.createElement('div');
+                    dot.classList.add('case-dot');
+                    if (index === 0) dot.classList.add('active');
+                    dot.addEventListener('click', () => {
+                        currentIndex = index;
+                        updateCarousel();
+                        resetTimer();
+                    });
+                    dotsContainer.appendChild(dot);
+                });
+            }
+
+            function updateCarousel() {
+                const percentage = currentIndex * -100;
+                track.style.transform = `translateX(${percentage}%)`;
+
+                // Update dots
+                document.querySelectorAll('.case-dot').forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentIndex);
+                });
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % cardCount;
+                updateCarousel();
+                resetTimer();
+            }
+
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + cardCount) % cardCount;
+                updateCarousel();
+                resetTimer();
+            }
+
+            function resetTimer() {
+                clearInterval(autoScrollTimer);
+                autoScrollTimer = setInterval(nextSlide, 5000);
+            }
+
+            nextBtn?.addEventListener('click', nextSlide);
+            prevBtn?.addEventListener('click', prevSlide);
+
+            // Init timer
+            resetTimer();
+        }
+        initCaseCarousel();
+    </script>
+
+</body>
+
+</html>
