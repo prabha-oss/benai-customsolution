@@ -2,6 +2,7 @@
 
 import AvatarGroup from "@/components/ui/avatar-group";
 import { useEffect, useState, useRef, useCallback } from "react";
+import Link from "next/link";
 
 export default function Home() {
     const [statsCounted, setStatsCounted] = useState(false);
@@ -70,37 +71,47 @@ export default function Home() {
         { id: 1, name: "Aditya", designation: "Team Member", image: "/assets/team-secondary/Aditya.webp" },
         { id: 2, name: "Agniva", designation: "Team Member", image: "/assets/team-secondary/Agniva.webp" },
         { id: 3, name: "Andrew", designation: "Team Member", image: "/assets/team-secondary/Andrew.webp" },
-        { id: 4, name: "Arek Wiśniewski", designation: "Team Member", image: "/assets/team-secondary/Arek Wiśniewski.webp" },
+        { id: 4, name: "Arek", designation: "Team Member", image: "/assets/team-secondary/Arek Wiśniewski.webp" },
         { id: 5, name: "Aryan", designation: "Team Member", image: "/assets/team-secondary/Aryan.webp" },
-        { id: 6, name: "Ben", designation: "Team Member", image: "/assets/team-secondary/Ben.webp" },
         { id: 7, name: "Bhavek", designation: "Team Member", image: "/assets/team-secondary/Bhavek picture.webp" },
         { id: 8, name: "Duco", designation: "Team Member", image: "/assets/team-secondary/Duco.webp" },
         { id: 9, name: "Farah", designation: "Team Member", image: "/assets/team-secondary/Farah.webp" },
-        { id: 10, name: "JB mesquita", designation: "Team Member", image: "/assets/team-secondary/JB mesquita.webp" },
+        { id: 10, name: "JB", designation: "Team Member", image: "/assets/team-secondary/JB mesquita.webp" },
         { id: 11, name: "JREdit", designation: "Team Member", image: "/assets/team-secondary/JREdit.webp" },
         { id: 12, name: "Jaclyn", designation: "Team Member", image: "/assets/team-secondary/Jaclyn.webp" },
-        { id: 13, name: "Janiek van Zanten", designation: "Team Member", image: "/assets/team-secondary/Janiek van Zanten.webp" },
+        { id: 13, name: "Janiek", designation: "Team Member", image: "/assets/team-secondary/Janiek van Zanten.webp" },
         { id: 14, name: "Jarek", designation: "Team Member", image: "/assets/team-secondary/Jarek.webp" },
-        { id: 15, name: "Jay Armstrong", designation: "Team Member", image: "/assets/team-secondary/Jay Armstrong (Consultant).webp" },
+        { id: 15, name: "Jay", designation: "Team Member", image: "/assets/team-secondary/Jay Armstrong (Consultant).webp" },
         { id: 16, name: "Keith", designation: "Team Member", image: "/assets/team-secondary/Keith.webp" },
-        { id: 17, name: "Maciej", designation: "Team Member", image: "/assets/team-secondary/Maciej_Kaczor.webp" },
-        { id: 18, name: "Matheus Mesquita", designation: "Team Member", image: "/assets/team-secondary/Matheus Mesquita.webp" },
+        { id: 18, name: "Matheus", designation: "Team Member", image: "/assets/team-secondary/Matheus Mesquita.webp" },
         { id: 19, name: "Milan", designation: "Team Member", image: "/assets/team-secondary/Milan Headshot.webp" },
         { id: 20, name: "Mitch", designation: "Team Member", image: "/assets/team-secondary/Mitch.webp" },
         { id: 21, name: "Monja", designation: "Team Member", image: "/assets/team-secondary/Monja.webp" },
         { id: 22, name: "Myles", designation: "Team Member", image: "/assets/team-secondary/Myles Headshot.webp" },
         { id: 23, name: "Naveed", designation: "Team Member", image: "/assets/team-secondary/Naveed.webp" },
-        { id: 24, name: "Oskar", designation: "Team Member", image: "/assets/team-secondary/Oskar.webp" },
-        { id: 25, name: "Oussama Neffeti", designation: "Team Member", image: "/assets/team-secondary/Oussama Neffeti.webp" },
-        { id: 26, name: "Owen Boesveld", designation: "Team Member", image: "/assets/team-secondary/Owen Boesveld.webp" },
-        { id: 27, name: "Owen", designation: "Team Member", image: "/assets/team-secondary/Owen.webp" },
+        { id: 25, name: "Oussama", designation: "Team Member", image: "/assets/team-secondary/Oussama Neffeti.webp" },
         { id: 28, name: "Prabha", designation: "Team Member", image: "/assets/team-secondary/Prabha.webp" },
         { id: 29, name: "Sharique", designation: "Team Member", image: "/assets/team-secondary/Sharique.webp" },
         { id: 30, name: "Sjaak", designation: "Team Member", image: "/assets/team-secondary/Sjaak-profile.webp" },
         { id: 31, name: "Vishal", designation: "Team Member", image: "/assets/team-secondary/Vishal.webp" },
     ];
 
-    const logos = ["Wise", "Glovo", "Monta", "Zonneplan", "GoKickflip", "AllClear Insurance", "InsureandGo", "Relevance AI", "CTOX", "Gasbot", "Mediya", "RevGen AI"];
+    const logos = [
+        "/assets/logos/67f7c1657490324e13764dbb_Logo-full 1.avif",
+        "/assets/logos/67f7c165913e9f1dd2849d16_66ab662739b34f6992a8c340_logo-full 1.avif",
+        "/assets/logos/67f7c165e26a7fede1e2df17_brolly.avif",
+        "/assets/logos/67f7c165f1fdde10d8db5391_asucare.avif",
+        "/assets/logos/681de0872f063009f2041009_Frame 2147223556.avif",
+        "/assets/logos/681de08736f3ac75586cb61b_Frame 2147223554.avif",
+        "/assets/logos/681de08804fcf4a83ffa732f_Frame 2147223555.avif",
+        "/assets/logos/681de08895f0717a73d1b460_Frame 2147223557.avif",
+        "/assets/logos/681de088ca02d86d73eac221_Frame 2147223552.avif",
+        "/assets/logos/6826e9aab61723c3196ea054_Zonneplan Logo.png",
+        "/assets/logos/68bf5fa805da5dfdeb5c5c11_Mediya-Logo 1 (1).avif",
+        "/assets/logos/68bf60ba1dd56c5793f0e4cd_image 5.avif",
+        "/assets/logos/68bf6161dde78559b99bbf85_image 6.avif",
+        "/assets/logos/68d6e95e92664cfb1cc744fb_logo.webp",
+    ];
 
     const timelinePhases = [
         { phase: "Phase 01", title: "Strategic Context & Leadership Alignment", desc: "We learn your business the way your CFO knows it — revenue drivers, cost structures, unit economics, and where the real bottlenecks hide.", color: "#D2ECD0" },
@@ -130,8 +141,8 @@ export default function Home() {
             <nav className="sticky top-0 z-[1000] bg-[#FAF3E3] border-b-2 border-[#020309] px-6">
                 <div className="max-w-[1200px] mx-auto flex items-center justify-between h-[72px]">
                     <a href="#" className="flex items-center">
-                        <img src="/assets/logo.svg" alt="BenAI" className="h-8 w-8" />
-                        <span className="text-2xl font-bold font-['Space_Grotesk'] ml-2">BenAI</span>
+                        <img src="/assets/ovidius-logo.png" alt="Ovidius" className="h-8 w-8 object-contain" />
+                        <span className="text-2xl font-bold font-['Space_Grotesk'] ml-2">Ovidius</span>
                     </a>
                     <div className="hidden md:flex gap-8 items-center text-sm font-medium">
                         <a href="#services" className="hover:text-gray-600 transition-colors">Services</a>
@@ -139,7 +150,7 @@ export default function Home() {
                         <a href="#cases" className="hover:text-gray-600 transition-colors">Case Studies</a>
                         <a href="#team" className="hover:text-gray-600 transition-colors">Team</a>
                         <a href="#testimonials" className="hover:text-gray-600 transition-colors">Testimonials</a>
-                        <button className="px-6 py-2 bg-[#D2ECD0] border-2 border-[#020309] rounded-full font-['Space_Grotesk'] font-semibold shadow-[8px_8px_0px_#020309] hover:shadow-[4px_4px_0px_#020309] hover:translate-x-1 hover:translate-y-1 transition-all">
+                        <button className="px-6 py-2 bg-[#D2ECD0] border-2 border-[#020309] rounded-full font-['Space_Grotesk'] font-semibold shadow-[4px_4px_0px_#020309] translate-x-1 translate-y-1 hover:shadow-[8px_8px_0px_#020309] hover:translate-x-0 hover:translate-y-0 transition-all">
                             Book a Discovery Call
                         </button>
                     </div>
@@ -156,13 +167,13 @@ export default function Home() {
                                 Your competitors are experimenting with AI. You should be deploying it.
                             </h1>
                             <p className="text-lg text-gray-700 mb-10 max-w-[540px] leading-relaxed">
-                                BenAI gives B2B companies a strategic AI audit, implementation plan, and the team to execute — so you skip the pilot graveyard and ship systems that actually move the needle.
+                                Ovidius gives B2B companies a strategic AI audit, implementation plan, and the team to execute — so you skip the pilot graveyard and ship systems that actually move the needle.
                             </p>
                             <div className="flex gap-4 flex-wrap">
-                                <button className="px-8 py-4 bg-[#020309] text-[#FAF3E3] border-2 border-[#020309] rounded-full font-['Space_Grotesk'] font-semibold shadow-[8px_8px_0px_#020309] hover:shadow-[4px_4px_0px_#020309] hover:translate-x-1 hover:translate-y-1 transition-all">
+                                <button className="px-8 py-4 bg-[#020309] text-[#FAF3E3] border-2 border-[#020309] rounded-full font-['Space_Grotesk'] font-semibold shadow-[4px_4px_0px_#020309] translate-x-1 translate-y-1 hover:shadow-[8px_8px_0px_#020309] hover:translate-x-0 hover:translate-y-0 transition-all">
                                     Book Your AI Strategy Call →
                                 </button>
-                                <a href="#methodology" className="px-8 py-4 bg-[#D2ECD0] border-2 border-[#020309] rounded-full font-['Space_Grotesk'] font-semibold shadow-[8px_8px_0px_#020309] hover:shadow-[4px_4px_0px_#020309] hover:translate-x-1 hover:translate-y-1 transition-all inline-block">
+                                <a href="#methodology" className="px-8 py-4 bg-[#D2ECD0] border-2 border-[#020309] rounded-full font-['Space_Grotesk'] font-semibold shadow-[4px_4px_0px_#020309] translate-x-1 translate-y-1 hover:shadow-[8px_8px_0px_#020309] hover:translate-x-0 hover:translate-y-0 transition-all inline-block">
                                     See Our Methodology
                                 </a>
                             </div>
@@ -313,15 +324,21 @@ export default function Home() {
                 </section>
 
                 {/* ===== LOGO BAR ===== */}
-                <div className="py-10 overflow-hidden border-y-2 border-[#020309] bg-[#FAF3E3]">
+                <div className="py-8 overflow-hidden border-y-2 border-[#020309] bg-[#FAF3E3]">
                     <div className="overflow-hidden relative">
-                        <div className="flex gap-[60px] animate-scroll-logos w-max hover:[animation-play-state:paused]">
-                            {[...logos, ...logos].map((name, i) => (
-                                <span key={i} className="flex items-center gap-2 whitespace-nowrap font-['Space_Grotesk'] font-semibold text-base text-gray-400">
-                                    <span className="w-2.5 h-2.5 bg-gray-300 rounded-full shrink-0"></span>
-                                    {name}
-                                </span>
-                            ))}
+                        <div className="flex gap-[60px] items-center animate-scroll-logos w-max hover:[animation-play-state:paused]">
+                            {[...logos, ...logos].map((src, i) => {
+                                const needsDark = src.includes("67f7c1657490324e13764dbb") || src.includes("67f7c165913e9f1dd2849d16") || src.includes("68bf5fa805da5dfdeb5c5c11") || src.includes("67f7c165f1fdde10d8db5391");
+                                const needsGreen = src.includes("681de0872f063009f2041009");
+                                const needsMint = src.includes("67f7c165e26a7fede1e2df17");
+                                const needsNavy = src.includes("681de08895f0717a73d1b460");
+                                const bg = needsNavy ? 'bg-[#0B1F30]' : needsMint ? 'bg-[#4DB89A]' : needsGreen ? 'bg-[#183028]' : needsDark ? 'bg-[#020309]' : 'bg-white';
+                                return (
+                                    <div key={i} className={`${bg} rounded-lg px-3 py-2 flex items-center shrink-0`}>
+                                        <img src={src} alt="Partner logo" className="h-8 w-auto object-contain" />
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 </div>
@@ -346,7 +363,7 @@ export default function Home() {
                                 </ul>
                             </div>
                             <div className="p-10 bg-[#D2ECD0] border-2 border-[#020309] rounded-md shadow-[8px_8px_0px_#020309] hover:shadow-[10px_10px_0px_#020309] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all reveal">
-                                <h3 className="text-2xl font-bold font-['Space_Grotesk'] mb-6">The BenAI Way</h3>
+                                <h3 className="text-2xl font-bold font-['Space_Grotesk'] mb-6">The Ovidius Way</h3>
                                 <ul className="flex flex-col gap-4">
                                     {[
                                         "Proprietary 8-phase audit starts with your business model, not the technology",
@@ -456,7 +473,7 @@ export default function Home() {
                                             <p className="text-[15px] text-gray-600 leading-relaxed">We built a fully automated, multi-agent content pipeline running on n8n. The 3-stage system turns a keyword into a publish-ready article in 29 minutes.</p>
                                         </div>
                                         <div className="font-['Space_Grotesk'] text-5xl font-bold my-4">Cost down 98%</div>
-                                        <a href="#" className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-[#020309] rounded-md text-[#020309] font-semibold text-[15px] hover:bg-[#020309] hover:text-[#FAF3E3] transition-all w-fit">View Case Study <span className="text-lg">→</span></a>
+                                        <Link href="/case-study/gokickflip" className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-[#020309] rounded-md text-[#020309] font-semibold text-[15px] hover:bg-[#020309] hover:text-[#FAF3E3] transition-all w-fit font-['Space_Grotesk']">View Case Study <span className="text-lg">→</span></Link>
                                     </div>
                                 </article>
 
@@ -482,7 +499,7 @@ export default function Home() {
                                             <p className="text-[15px] text-gray-600 leading-relaxed">Custom fine-tuned LLM router that detects brand context and applies specific compliance guardrails before generating any output.</p>
                                         </div>
                                         <div className="font-['Space_Grotesk'] text-5xl font-bold my-4">12x Output</div>
-                                        <a href="#" className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-[#020309] rounded-md text-[#020309] font-semibold text-[15px] hover:bg-[#020309] hover:text-[#FAF3E3] transition-all w-fit">View Case Study <span className="text-lg">→</span></a>
+                                        <Link href="/case-study/ies-limited" className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-[#020309] rounded-md text-[#020309] font-semibold text-[15px] hover:bg-[#020309] hover:text-[#FAF3E3] transition-all w-fit font-['Space_Grotesk']">View Case Study <span className="text-lg">→</span></Link>
                                     </div>
                                 </article>
                             </div>
@@ -497,6 +514,25 @@ export default function Home() {
                                 </div>
                                 <button onClick={nextCase} className="w-12 h-12 border border-white/30 rounded-md bg-transparent text-[#FAF3E3] text-2xl flex items-center justify-center hover:bg-[#FAF3E3] hover:text-[#020309] transition-all">→</button>
                             </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ===== STATS BAR ===== */}
+                <section className="py-16 border-y-2 border-[#020309] bg-[#FAF3E3]" id="stats-section">
+                    <div className="max-w-[1200px] mx-auto px-6">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                            {[
+                                { target: 50, suffix: "+", label: "Clients Served" },
+                                { target: 8, suffix: "", label: "Phase Methodology" },
+                                { target: 98, suffix: "%", label: "Max Cost Reduction" },
+                                { target: 3, suffix: "", label: "Continents" },
+                            ].map((stat, i) => (
+                                <div key={i} className="reveal">
+                                    <div className="stat-number font-['Space_Grotesk'] text-4xl md:text-6xl font-bold" data-target={stat.target} data-suffix={stat.suffix}>0</div>
+                                    <div className="text-[15px] text-gray-500 mt-1">{stat.label}</div>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </section>
@@ -537,7 +573,7 @@ export default function Home() {
                             <p className="text-white/50 text-sm font-semibold uppercase tracking-[2px] mb-8">Backed by a global network of AI specialists</p>
                             <AvatarGroup
                                 items={secondaryTeamMembers}
-                                maxVisible={10}
+                                maxVisible={100}
                                 size="lg"
                                 className="scale-110"
                             />
@@ -545,19 +581,34 @@ export default function Home() {
                     </div>
                 </section>
 
-                {/* ===== STATS BAR ===== */}
-                <section className="py-16 border-y-2 border-[#020309] bg-[#FAF3E3]" id="stats-section">
-                    <div className="max-w-[1200px] mx-auto px-6">
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+
+                {/* ===== TESTIMONIALS ===== */}
+                <section className="py-24 px-6" id="testimonials">
+                    <div className="max-w-[1200px] mx-auto">
+                        <h2 className="text-3xl md:text-5xl font-bold font-['Space_Grotesk'] text-center mb-4 reveal">What our clients say</h2>
+                        <p className="text-lg text-gray-600 text-center max-w-[650px] mx-auto mb-12 reveal">Don&apos;t take our word for it — hear from the teams we&apos;ve worked with.</p>
+                        <div className="grid md:grid-cols-2 gap-6">
                             {[
-                                { target: 50, suffix: "+", label: "Clients Served" },
-                                { target: 8, suffix: "", label: "Phase Methodology" },
-                                { target: 98, suffix: "%", label: "Max Cost Reduction" },
-                                { target: 3, suffix: "", label: "Continents" },
-                            ].map((stat, i) => (
-                                <div key={i} className="reveal">
-                                    <div className="stat-number font-['Space_Grotesk'] text-4xl md:text-6xl font-bold" data-target={stat.target} data-suffix={stat.suffix}>0</div>
-                                    <div className="text-[15px] text-gray-500 mt-1">{stat.label}</div>
+                                { quote: "Working with Owen and the Ovidius team has been a seamless experience; they are incredibly responsive and adapted quickly to our specific requirements. By leveraging their AI-driven content for our travel insurance sites, we've completely phased out our reliance on external agencies and freelancers.", name: "Bhavek Rughani", role: "Head of Marketing · AllClear Insurance / InsureandGo", initial: "B", bg: "bg-[#E5F5F9]", avatarBg: "bg-[#D2ECD0]", img: "/assets/Bhavek picture.webp" },
+                                { quote: "From day one, the Ovidius team moved fast, thought big, and executed with precision. Together, we built something truly cutting-edge that will be a major unlock for our business and change how we operate and grow.", name: "Renaud", role: "Founder & CEO · GoKickflip", initial: "R", bg: "bg-[#D2ECD0]", avatarBg: "bg-[#FDEEC4]", img: "/assets/Renaud picture.webp" },
+                                { quote: "Ben and the team have been outstanding at designing AI Agent Solutions to solve complex SEO problems of our team. The quality of their output is impressive.", name: "Aman Saxena", role: "SEO Content Manager · Wise", initial: "A", bg: "bg-[#FDEEC4]", avatarBg: "bg-[#E5F5F9]", img: "/assets/aman saxena.jpg" },
+                                { quote: "We've done 3 AI projects with Ovidius and honestly, we could've never imagined it would be that good. They all exceed what I thought they were going to be. Our team is happier, more efficient, and customers love it.", name: "Ross Sedawie", role: "COO", initial: "R", bg: "bg-[#F3C1C0]", avatarBg: "bg-[#D2ECD0]", img: "/assets/ross.avif" },
+                            ].map((t, i) => (
+                                <div key={i} className={`p-8 border-2 border-[#020309] rounded-md shadow-[8px_8px_0px_#020309] border-l-[6px] hover:shadow-[10px_10px_0px_#020309] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all ${t.bg} reveal`}>
+                                    <p className="text-[15px] leading-relaxed mb-5 italic">&ldquo;{t.quote}&rdquo;</p>
+                                    <div className="flex items-center gap-3">
+                                        <div className={`w-11 h-11 rounded-md border-2 border-[#020309] flex items-center justify-center font-['Space_Grotesk'] font-bold text-lg shrink-0 overflow-hidden ${t.avatarBg}`}>
+                                            {t.img ? (
+                                                <img src={t.img} alt={t.name} className="w-full h-full object-cover" />
+                                            ) : (
+                                                t.initial
+                                            )}
+                                        </div>
+                                        <div>
+                                            <div className="font-['Space_Grotesk'] font-semibold text-[15px]">{t.name}</div>
+                                            <div className="text-[13px] text-gray-500">{t.role}</div>
+                                        </div>
+                                    </div>
                                 </div>
                             ))}
                         </div>
@@ -571,36 +622,9 @@ export default function Home() {
                         <p className="text-lg text-gray-600 max-w-[550px] mx-auto mb-10 leading-relaxed reveal">
                             Book a 30-minute strategy call. We&apos;ll tell you exactly where AI fits in your business — and where it doesn&apos;t.
                         </p>
-                        <button className="px-8 py-4 bg-[#020309] text-[#FAF3E3] border-2 border-[#020309] rounded-full font-['Space_Grotesk'] font-semibold shadow-[8px_8px_0px_#020309] hover:shadow-[4px_4px_0px_#020309] hover:translate-x-1 hover:translate-y-1 transition-all reveal">
+                        <button className="px-8 py-4 bg-[#020309] text-[#FAF3E3] border-2 border-[#020309] rounded-full font-['Space_Grotesk'] font-semibold shadow-[4px_4px_0px_#020309] translate-x-1 translate-y-1 hover:shadow-[8px_8px_0px_#020309] hover:translate-x-0 hover:translate-y-0 transition-all reveal">
                             Book Your Free Strategy Call →
                         </button>
-                    </div>
-                </section>
-
-                {/* ===== TESTIMONIALS ===== */}
-                <section className="py-24 px-6" id="testimonials">
-                    <div className="max-w-[1200px] mx-auto">
-                        <h2 className="text-3xl md:text-5xl font-bold font-['Space_Grotesk'] text-center mb-4 reveal">What our clients say</h2>
-                        <p className="text-lg text-gray-600 text-center max-w-[650px] mx-auto mb-12 reveal">Don&apos;t take our word for it — hear from the teams we&apos;ve worked with.</p>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {[
-                                { quote: "Working with Owen and the Ovidius team has been a seamless experience; they are incredibly responsive and adapted quickly to our specific requirements. By leveraging their AI-driven content for our travel insurance sites, we've completely phased out our reliance on external agencies and freelancers.", name: "Bhavek Rughani", role: "Head of Marketing · AllClear Insurance / InsureandGo", initial: "B", bg: "bg-[#E5F5F9]", avatarBg: "bg-[#D2ECD0]" },
-                                { quote: "From day one, the Ovidius team moved fast, thought big, and executed with precision. Together, we built something truly cutting-edge that will be a major unlock for our business and change how we operate and grow.", name: "Renaud", role: "Founder & CEO · GoKickflip", initial: "R", bg: "bg-[#D2ECD0]", avatarBg: "bg-[#FDEEC4]" },
-                                { quote: "Ben and the team have been outstanding at designing AI Agent Solutions to solve complex SEO problems of our team. The quality of their output is impressive.", name: "Aman Saxena", role: "SEO Content Manager · Wise", initial: "A", bg: "bg-[#FDEEC4]", avatarBg: "bg-[#E5F5F9]" },
-                                { quote: "We've done 3 AI projects with Ben AI and honestly, we could've never imagined it would be that good. They all exceed what I thought they were going to be. Our team is happier, more efficient, and customers love it.", name: "Ross Sedawie", role: "COO", initial: "R", bg: "bg-[#F3C1C0]", avatarBg: "bg-[#D2ECD0]" },
-                            ].map((t, i) => (
-                                <div key={i} className={`p-8 border-2 border-[#020309] rounded-md shadow-[8px_8px_0px_#020309] border-l-[6px] hover:shadow-[10px_10px_0px_#020309] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all ${t.bg} reveal`}>
-                                    <p className="text-[15px] leading-relaxed mb-5 italic">&ldquo;{t.quote}&rdquo;</p>
-                                    <div className="flex items-center gap-3">
-                                        <div className={`w-11 h-11 rounded-md border-2 border-[#020309] flex items-center justify-center font-['Space_Grotesk'] font-bold text-lg shrink-0 ${t.avatarBg}`}>{t.initial}</div>
-                                        <div>
-                                            <div className="font-['Space_Grotesk'] font-semibold text-[15px]">{t.name}</div>
-                                            <div className="text-[13px] text-gray-500">{t.role}</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
                     </div>
                 </section>
             </main>
@@ -610,39 +634,39 @@ export default function Home() {
                 <div className="max-w-[1200px] mx-auto px-6">
                     <div className="grid md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10">
                         <div>
-                            <img src="/assets/logo.svg" alt="BenAI" className="h-10 w-10 invert" />
-                            <span className="text-2xl font-bold font-['Space_Grotesk'] ml-2">BenAI</span>
+                            <img src="/assets/ovidius-logo.png" alt="Ovidius" className="h-10 w-10 object-contain" />
+                            <span className="text-2xl font-bold font-['Space_Grotesk'] ml-2">Ovidius</span>
                             <p className="text-sm text-white/60 mt-3 leading-relaxed max-w-[280px]">Become an AI-first company with expert consulting, implementation, and training.</p>
                         </div>
                         <div>
                             <h4 className="text-sm uppercase tracking-wider text-white/40 mb-5 font-semibold">Solutions</h4>
                             <ul className="flex flex-col gap-2.5">
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">AI Consulting</a></li>
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">AI Implementation</a></li>
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">AI Training</a></li>
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">AI SEO System</a></li>
+                                <li><span className="text-sm text-white/40">AI Consulting</span></li>
+                                <li><span className="text-sm text-white/40">AI Implementation</span></li>
+                                <li><span className="text-sm text-white/40">AI Training</span></li>
+                                <li><span className="text-sm text-white/40">AI SEO System</span></li>
                             </ul>
                         </div>
                         <div>
                             <h4 className="text-sm uppercase tracking-wider text-white/40 mb-5 font-semibold">Resources</h4>
                             <ul className="flex flex-col gap-2.5">
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">Case Studies</a></li>
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">Blog</a></li>
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">Careers</a></li>
+                                <li><a href="#cases" className="text-sm text-white/70 hover:text-white transition-colors">Case Studies</a></li>
+                                <li><a href="https://ask.benai.co/join-ben-ai?_gl=1*1tq7rj6*_ga*MjY0NzIxMzcyLjE3NzE1ODQ2Njg.*_ga_06GBR7MHK7*czE3NzE1ODQ2NjgkbzEkZzAkdDE3NzE1ODQ2NjkkajU5JGwwJGgw" target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors">Careers</a></li>
                             </ul>
                         </div>
                         <div>
                             <h4 className="text-sm uppercase tracking-wider text-white/40 mb-5 font-semibold">Connect</h4>
                             <ul className="flex flex-col gap-2.5">
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">LinkedIn</a></li>
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">YouTube</a></li>
-                                <li><a href="#" className="text-sm text-white/70 hover:text-white transition-colors">X / Twitter</a></li>
+                                <li><a href="https://www.linkedin.com/in/benvansprundel/" target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors">LinkedIn</a></li>
+                                <li><a href="https://www.youtube.com/@BenAI92" target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors">YouTube</a></li>
+                                <li><a href="https://x.com/ben_vs92" target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors">X / Twitter</a></li>
+                                <li><a href="https://bens-ai.circle.so/" target="_blank" rel="noopener noreferrer" className="text-sm text-white/70 hover:text-white transition-colors">Circle Community</a></li>
                                 <li><a href="mailto:ben@benai.co" className="text-sm text-white/70 hover:text-white transition-colors">ben@benai.co</a></li>
                             </ul>
                         </div>
                     </div>
                     <div className="mt-16 py-6 border-t border-white/10 flex flex-col md:flex-row justify-between text-[13px] text-white/40">
-                        <span>© 2025 BenAI. All rights reserved.</span>
+                        <span>© 2025 Ovidius. All rights reserved.</span>
                         <span><a href="#" className="hover:text-white transition-colors">Privacy Policy</a> · <a href="#" className="hover:text-white transition-colors">Terms of Service</a></span>
                     </div>
                 </div>

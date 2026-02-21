@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-    title: "Enterprise AI Consulting & Implementation | BenAI",
+    title: "Enterprise AI Consulting & Implementation | Ovidius",
     description:
-        "BenAI's 8-phase AI audit and implementation methodology helps B2B companies deploy production-ready AI systems. Consulting, implementation, and training — one team.",
+        "Ovidius's 8-phase AI audit and implementation methodology helps B2B companies deploy production-ready AI systems. Consulting, implementation, and training — one team.",
 };
 
 export default function RootLayout({
@@ -22,7 +22,7 @@ export default function RootLayout({
                     rel="stylesheet"
                 />
             </head>
-            <body>
+            <body suppressHydrationWarning>
                 {children}
             </body>
         </html>
